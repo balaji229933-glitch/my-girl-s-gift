@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Christmas Universe ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ffb9dc;
+  --pink2:#ff80bd;
+  --purple:#b69aff;
+  --white:#fff8ff;
+  --muted:#ddcde9;
+  --glass:rgba(255,255,255,.075);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  background:#10091f;
+  overflow-x:hidden;
+  cursor:none;
+}
+button,a{cursor:none}
+button{font-family:inherit}
+::selection{background:#e9a0d0;color:#21112f}
+
+/* BACKGROUND */
+#sky{
+  position:fixed;inset:0;z-index:-5;
+  background:
+   radial-gradient(ellipse at 20% 20%,#713a8d 0,transparent 40%),
+   radial-gradient(ellipse at 80% 65%,#433a91 0,transparent 42%),
+   linear-gradient(140deg,#10091f,#241039 55%,#100d2c);
+}
+.aurora{
+  position:fixed;z-index:-4;pointer-events:none;
+  width:75vw;height:65vw;max-width:900px;max-height:700px;
+  border-radius:50%;filter:blur(100px);opacity:.18;
+  background:linear-gradient(120deg,#ff6cbd,#987aff,#5ed7ff);
+  animation:aurora 18s ease-in-out infinite alternate;
+}
+.aurora.a{top:-35%;left:-20%}
+.aurora.b{bottom:-40%;right:-20%;animation-delay:-8s}
+@keyframes aurora{
+  to{transform:translate(15vw,10vh) rotate(30deg) scale(1.3)}
+}
+#stars,#snow,#particles{
+  position:fixed;inset:0;pointer-events:none;
+}
+#stars{z-index:-2}
+.star{
+  position:absolute;border-radius:50%;background:white;
+  box-shadow:0 0 8px white;
+  animation:twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.4)}}
+
+#snow{z-index:20;overflow:hidden}
+.flake{
+  position:absolute;top:-30px;color:white;
+  text-shadow:0 0 9px #d7e8ff;
+  animation:fall linear infinite;
+  will-change:transform;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}
+  10%{opacity:.9}
+  50%{transform:translate3d(var(--drift),50vh,0) rotate(180deg)}
+  100%{transform:translate3d(calc(var(--drift)*-.5),110vh,0) rotate(360deg);opacity:.1}
+}
+.shooting{
+  position:fixed;width:130px;height:2px;z-index:-1;
+  background:linear-gradient(90deg,#fff,transparent);
+  transform:rotate(-35deg);
+  animation:shoot 1.2s linear forwards;
+}
+@keyframes shoot{
+  from{opacity:1;transform:translate(0,0) rotate(-35deg)}
+  to{opacity:0;transform:translate(-300px,180px) rotate(-35deg)}
+}
+
+/* CURSOR */
+#cursor{
+  position:fixed;z-index:100;pointer-events:none;
+  width:18px;height:18px;border:1px solid #ffc4e5;
+  border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 16px #ff9dd0;
+  transition:width .2s,height .2s;
+}
+#cursor-dot{
+  position:fixed;z-index:101;pointer-events:none;
+  width:4px;height:4px;border-radius:50%;
+  background:white;transform:translate(-50%,-50%);
+}
+body.hovering #cursor{width:38px;height:38px;background:#ff9dd022}
+
+/* TOP BAR */
+.topbar{
+  position:fixed;top:0;left:0;width:100%;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 5%;
+  background:linear-gradient(#130a28bb,transparent);
+  backdrop-filter:blur(5px);
+}
+.brand{font-family:'Great Vibes',cursive;font-size:28px;color:#ffd2e8}
+.controls{display:flex;gap:9px}
+.icon-btn{
+  border:1px solid #ffffff35;background:#ffffff12;
+  color:white;border-radius:50px;padding:10px 14px;
+  font-size:12px;transition:.3s;
+}
+.icon-btn:hover{background:#ffffff25;transform:translateY(-2px)}
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,#ff8fc7,#b69aff,#8de5ff);
+  z-index:100;box-shadow:0 0 12px #ff9bd5;
+}
+
+/* GENERAL */
+section{
+  min-height:100vh;padding:110px 22px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+.wrap{width:min(850px,100%);margin:auto}
+.kicker{
+  text-transform:uppercase;letter-spacing:5px;
+  font-size:10px;color:#f4b9e0;
+}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{
+  font-size:clamp(3.4rem,9vw,7.5rem);
+  line-height:1.04;margin:25px 0;
+  background:linear-gradient(110deg,#fff,#ffc6e3,#c5b5ff,#fff);
+  background-size:250%;color:transparent;background-clip:text;
+  animation:shine 7s linear infinite;
+}
+@keyframes shine{to{background-position:250%}}
+h2{font-size:clamp(2.2rem,6vw,4.2rem);margin:18px 0}
+p{color:var(--muted);font-size:15px;line-height:1.9}
+.script{font-family:'Great Vibes',cursive;color:#ffc5e3;font-size:clamp(2.5rem,6vw,4.5rem)}
+.small{font-size:12px;color:#c9b6d8}
+.glass{
+  border:1px solid #ffffff25;
+  background:linear-gradient(140deg,#ffffff16,#ffffff06);
+  backdrop-filter:blur(22px);
+  border-radius:28px;padding:clamp(25px,5vw,55px);
+  box-shadow:0 30px 90px #05000e55;
+}
+.btn{
+  position:relative;overflow:hidden;
+  border:1px solid #ffffff55;border-radius:50px;
+  color:white;padding:15px 28px;margin:8px;
+  background:linear-gradient(110deg,#e77eaf,#8c70d9);
+  box-shadow:0 10px 30px #bd73b833;
+  font-size:14px;font-weight:700;
+  transition:transform .3s,box-shadow .3s;
+}
+.btn:hover{transform:translateY(-5px) scale(1.035);box-shadow:0 18px 40px #bd73b866}
+.btn.secondary{background:#ffffff13}
+.btn::after{
+  content:"";position:absolute;top:-50%;left:-100%;
+  width:60%;height:200%;transform:rotate(25deg);
+  background:#ffffff33;transition:left .6s;
+}
+.btn:hover::after{left:140%}
+.divider{
+  width:80px;height:1px;margin:25px auto;
+  background:linear-gradient(90deg,transparent,#ffc1e4,transparent);
+}
+
+/* HERO */
+#hero{min-height:100svh}
+.hero-heart{
+  font-size:46px;display:inline-block;
+  filter:drop-shadow(0 0 20px #ff8fc7);
+  animation:heartbeat 2s infinite;
+}
+@keyframes heartbeat{50%{transform:scale(1.2)}}
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;
+  transform:translateX(-50%);font-size:11px;
+  letter-spacing:3px;color:#cbb8db;
+  animation:bob 2s infinite;
+}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+
+/* GIFT */
+.gift-stage{perspective:800px;margin:25px auto}
+.gift-box{
+  display:inline-block;font-size:125px;cursor:pointer;
+  filter:drop-shadow(0 18px 25px #ff8dc966);
+  transition:.5s;animation:giftfloat 2.6s ease-in-out infinite;
+}
+.gift-box:hover{transform:rotateY(15deg) rotateX(-10deg) scale(1.12)}
+@keyframes giftfloat{50%{translate:0 -15px}}
+.gift-box.open{animation:giftopen .8s forwards}
+@keyframes giftopen{
+  0%{transform:scale(1) rotate(0)}
+  45%{transform:scale(1.3) rotate(-12deg)}
+  100%{transform:scale(.1) rotate(25deg);opacity:0}
+}
+.hidden{display:none!important}
+
+/* ENVELOPE */
+.envelope-wrap{perspective:1000px;margin:25px auto}
+.envelope{
+  position:relative;width:min(330px,85vw);height:205px;
+  margin:auto;background:linear-gradient(135deg,#e7a6cf,#b18bd8);
+  border-radius:8px;box-shadow:0 20px 50px #05000d66;
+  cursor:pointer;transition:.4s;
+}
+.envelope:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(145deg,transparent 50%,#d28dbd 50%);
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  transform-origin:top;transition:transform .8s;z-index:3;
+}
+.envelope:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(45deg,#b47dbb,#e3acd0);
+  clip-path:polygon(0 100%,50% 43%,100% 100%);
+}
+.envelope.open:before{transform:rotateX(180deg)}
+.seal{
+  position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);
+  z-index:4;font-size:32px;transition:.3s;
+}
+.envelope.open .seal{opacity:0}
+.letter-paper{
+  display:none;position:relative;z-index:2;
+  background:#fff5f8;color:#533b59;
+  padding:28px 24px;border-radius:12px;
+  width:min(390px,90vw);margin:0 auto;
+  box-shadow:0 15px 60px #0005;
+  animation:letterrise 1s ease forwards;
+}
+@keyframes letterrise{from{transform:translateY(40px);opacity:0}to{transform:translateY(-20px);opacity:1}}
+.letter-paper p{color:#71546d;font-size:14px}
+.letter-paper .script{color:#bd6599;font-size:36px}
+
+/* QUIZ */
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px auto;max-width:550px}
+.quiz-option{
+  padding:17px;border:1px solid #ffffff30;border-radius:16px;
+  background:#ffffff0d;color:white;font-size:14px;
+  transition:.3s;
+}
+.quiz-option:hover{background:#ffffff20;transform:translateY(-4px)}
+.quiz-result{min-height:45px;color:#ffc7e3;font-family:'Playfair Display',serif;font-size:20px}
+
+/* MEMORY CARDS */
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}
+.memory-card{
+  min-height:145px;padding:20px 12px;border-radius:20px;
+  background:#ffffff0d;border:1px solid #ffffff25;
+  display:flex;flex-direction:column;justify-content:center;
+  transition:.4s;cursor:pointer;
+}
+.memory-card:hover{transform:translateY(-8px) rotate(-1deg);background:#ffffff18}
+.memory-card .emoji{font-size:32px}
+.memory-card strong{margin-top:12px;font-size:13px}
+.memory-card span:last-child{font-size:11px;color:#d6c5e5;margin-top:8px}
+
+/* PROPOSAL */
+.proposal{
+  font-size:clamp(2.4rem,7vw,5rem);
+  color:#ffe0f0;line-height:1.2;margin:25px auto;
+}
+.answer{font-family:'Great Vibes',cursive;font-size:38px;color:#ffd0e8;min-height:55px}
+#noBtn{transition:left .25s,top .25s}
+
+/* FINAL */
+.final-stars{font-size:38px;letter-spacing:12px;animation:heartbeat 3s infinite}
+footer{text-align:center;padding:30px 15px;color:#b9a8ca;font-size:11px;letter-spacing:3px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#particles{z-index:40}
+.particle{position:fixed;pointer-events:none;animation:particle 1.3s ease-out forwards}
+@keyframes particle{
+  to{transform:translate(var(--x),var(--y)) rotate(180deg) scale(.2);opacity:0}
+}
+
+@media(max-width:650px){
+  body,#cursor,#cursor-dot{cursor:auto}
+  button,a{cursor:pointer}
+  #cursor,#cursor-dot{display:none}
+  .topbar{padding:12px 4%}
+  .brand{font-size:23px}
+  .controls{gap:5px}
+  .icon-btn{padding:9px 10px;font-size:11px}
+  .memory-grid{grid-template-columns:1fr}
+  .memory-card{min-height:115px}
+  .quiz-options{grid-template-columns:1fr}
+  section{padding:100px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<div id="sky"></div>
+<div class="aurora a"></div>
+<div class="aurora b"></div>
+<div id="stars"></div>
+<div id="snow"></div>
+<div id="particles"></div>
+
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand">our little universe ♡</div>
+  <div class="controls">
+    <button class="icon-btn" id="snowToggle" onclick="toggleSnow()">❄ Snow ON</button>
+    <button class="icon-btn" id="soundToggle" onclick="toggleSound()">♫ Sound OFF</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+ <div class="wrap">
+  <div class="hero-heart">♡</div>
+  <div class="kicker">A little Christmas surprise · December 25</div>
+  <h1>Merry Christmas,<br>Princess.</h1>
+  <div class="script">You are my favorite kind of magic.</div>
+  <div class="divider"></div>
+  <p>
+   Out of all the stars in this enormous universe,
+   somehow I found the one that makes my little world brighter.
+   This tiny Christmas universe is made just for you.
+  </p>
+  <button class="btn" onclick="go('gift')">Enter our Christmas world ✨</button>
+ </div>
+ <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- GIFT -->
+<section id="gift">
+ <div class="wrap glass reveal">
+  <div class="kicker">Chapter one · A little surprise</div>
+  <h2>Something is waiting for you</h2>
+  <p>There's a gift here, but it only opens for someone special.</p>
+  <div class="gift-stage">
+   <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+  </div>
+  <p class="small" id="giftHint">Tap the gift to unwrap your surprise ♡</p>
+  <div id="giftMessage" class="hidden">
+   <div class="script">Surprise, Princess! 💗</div>
+   <p>
+    If I could put every smile you've given me into a box,
+    it would be the biggest Christmas present in the world.
+   </p>
+   <button class="btn" onclick="go('letter')">I found something else 💌</button>
+  </div>
+ </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+ <div class="wrap reveal">
+  <div class="kicker">Chapter two · A letter from my heart</div>
+  <h2>Something I want you to read</h2>
+  <p>Tap the envelope. I wrote something for you.</p>
+  <div class="envelope-wrap">
+   <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="seal">💗</div>
+   </div>
+  </div>
+  <div class="letter-paper" id="letterPaper">
+   <div class="script">Dear Princess,</div>
+   <p>
+    I don't need a perfect Christmas. I don't need a thousand gifts
+    or a sky full of fireworks.
+   </p>
+   <p>
+    I just want the little things: your laughter, your random stories,
+    your silly moments, and those conversations that make time fly.
+   </p>
+   <p>
+    Even when miles separate us, you still make my days feel warmer.
+    I hope I can keep giving you reasons to smile.
+   </p>
+   <p>
+    You are not just a part of my favorite memories.
+    I want you in the ones we haven't made yet.
+   </p>
+   <div class="script">With all my love ♡</div>
+  </div>
+  <div id="letterNext" class="hidden">
+   <button class="btn" onclick="go('memories')">Continue our little story ✨</button>
+  </div>
+ </div>
+</section>
+
+<!-- MEMORY CARDS -->
+<section id="memories">
+ <div class="wrap reveal">
+  <div class="kicker">Chapter three · Little things</div>
+  <h2>My favorite kind of memories</h2>
+  <p>Tap each little card to reveal a tiny reminder.</p>
+  <div class="memory-grid">
+   <div class="memory-card" onclick="flipCard(this,'Your smile can turn an ordinary day into something beautiful. ♡')">
+    <span class="emoji">🌷</span><strong>A little smile</strong><span>Tap to reveal</span>
+   </div>
+   <div class="memory-card" onclick="flipCard(this,'Even a simple conversation with you can become my favorite part of the day.')">
+    <span class="emoji">💬</span><strong>Our conversations</strong><span>Tap to reveal</span>
+   </div>
+   <div class="memory-card" onclick="flipCard(this,'Different places, one little universe. I am always cheering for you.')">
+    <span class="emoji">🌙</span><strong>Across the miles</strong><span>Tap to reveal</span>
+   </div>
+  </div>
+  <button class="btn" onclick="go('quiz')">One tiny question for you 💗</button>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+ <div class="wrap glass reveal">
+  <div class="kicker">Chapter four · A very serious question</div>
+  <div style="font-size:48px">🥹</div>
+  <h2>Guess what my favorite notification is?</h2>
+  <p>Choose wisely, Princess. This is extremely important.</p>
+  <div class="quiz-options">
+   <button class="quiz-option" onclick="quizAnswer(0)">A shopping notification 🛍️</button>
+   <button class="quiz-option" onclick="quizAnswer(1)">A message from you 💌</button>
+   <button class="quiz-option" onclick="quizAnswer(2)">A game update 🎮</button>
+   <button class="quiz-option" onclick="quizAnswer(3)">A food delivery 🍕</button>
+  </div>
+  <div class="quiz-result" id="quizResult"></div>
+  <button class="btn hidden" id="quizNext" onclick="go('proposal')">Okay, one last thing… 💍</button>
+ </div>
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposal">
+ <div class="wrap glass reveal">
+  <div class="kicker">Final chapter · The question</div>
+  <div style="font-size:44px">💗 ❄ 💗</div>
+  <h2>A little Christmas rizz</h2>
+  <p class="script" style="font-size:clamp(2rem,5vw,3.5rem)">
+   Are you made of Christmas lights?
+  </p>
+  <p>
+   Because you make my whole world brighter.
+   And if kisses were snowflakes, I'd send you a whole winter. 🥹
+  </p>
+  <div class="divider"></div>
+  <div class="proposal">Will you let me keep choosing you?</div>
+  <p>
+   Through every laugh, every little argument, every mile between us
+   and every beautiful tomorrow. I want to keep making memories with you.
+  </p>
+  <p class="small">No perfect words can explain how much you mean to me.</p>
+  <div style="margin-top:25px;position:relative;min-height:85px">
+   <button class="btn" onclick="sayYes()">YES, ALWAYS 💞</button>
+   <button class="btn secondary" id="noBtn" onclick="moveNo()">Not yet 🙈</button>
+  </div>
+  <div class="answer" id="answer"></div>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+ <div class="wrap reveal">
+  <div class="final-stars">✧ ♡ ✧</div>
+  <div class="kicker">Our little universe</div>
+  <h1>One more Christmas,<br>one more memory.</h1>
+  <div class="script">I choose you. Always.</div>
+  <p>
+   Wherever life takes us, I hope we keep finding our way
+   back to each other's smiles.
+  </p>
+  <button class="btn" onclick="burst(100)">Send me a sky full of love 💗</button>
+  <button class="btn secondary" onclick="go('hero')">Experience it again ↺</button>
+ </div>
+</section>
+
+<footer>
+  MADE WITH LOVE · JUST FOR YOU ♡
+</footer>
+
+<script>
+/* BASIC NAVIGATION */
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* STAR FIELD */
+const stars=document.getElementById("stars");
+for(let i=0;i<100;i++){
+  const s=document.createElement("i");
+  s.className="star";
+  const size=Math.random()*2.5+1;
+  s.style.cssText=
+   `left:${Math.random()*100}%;top:${Math.random()*100}%;`+
+   `width:${size}px;height:${size}px;opacity:${Math.random()};`+
+   `animation-delay:${Math.random()*4}s`;
+  stars.appendChild(s);
+}
+
+/* FALLING SNOW */
+const snow=document.getElementById("snow");
+let snowOn=true;
+const snowChars=["❄","❅","❆","✧","·","♡"];
+function createSnow(){
+  for(let i=0;i<75;i++){
+    const f=document.createElement("span");
+    f.className="flake";
+    f.textContent=snowChars[Math.floor(Math.random()*snowChars.length)];
+    f.style.left=Math.random()*100+"vw";
+    f.style.fontSize=(8+Math.random()*17)+"px";
+    f.style.animationDuration=(9+Math.random()*15)+"s";
+    f.style.animationDelay=(-Math.random()*20)+"s";
+    f.style.setProperty("--drift",(Math.random()*120-60)+"px");
+    snow.appendChild(f);
+  }
+}
+createSnow();
+
+function toggleSnow(){
+  snowOn=!snowOn;
+  snow.style.display=snowOn?"block":"none";
+  document.getElementById("snowToggle").textContent=snowOn?"❄ Snow ON":"❄ Snow OFF";
+}
+
+/* SHOOTING STARS */
+function shootingStar(){
+  const s=document.createElement("div");
+  s.className="shooting";
+  s.style.left=(40+Math.random()*60)+"vw";
+  s.style.top=(Math.random()*45)+"vh";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1300);
+}
+setInterval(shootingStar,5000);
+
+/* SCROLL PROGRESS */
+window.addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById("progress").style.width=
+   (max>0?scrollY/max*100:0)+"%";
+});
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting)entry.target.classList.add("visible");
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* CURSOR */
+const cursor=document.getElementById("cursor");
+const dot=document.getElementById("cursor-dot");
+window.addEventListener("mousemove",e=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+  dot.style.left=e.clientX+"px";
+  dot.style.top=e.clientY+"px";
+});
+document.querySelectorAll("button,.gift-box,.memory-card,.envelope").forEach(el=>{
+  el.addEventListener("mouseenter",()=>document.body.classList.add("hovering"));
+  el.addEventListener("mouseleave",()=>document.body.classList.remove("hovering"));
+});
+
+/* CLICK SPARKLES */
+document.addEventListener("click",e=>{
+  if(e.target.closest("button")||e.target.closest(".gift-box")||
+     e.target.closest(".memory-card")){
+    sparkle(e.clientX,e.clientY);
+    playChime();
+  }
+});
+function sparkle(x,y){
+  for(let i=0;i<7;i++){
+    const p=document.createElement("span");
+    p.className="particle";
+    p.textContent=["✦","♡","✧","✨"][Math.floor(Math.random()*4)];
+    p.style.left=x+"px";p.style.top=y+"px";
+    p.style.setProperty("--x",(Math.random()*100-50)+"px");
+    p.style.setProperty("--y",(Math.random()*-100-20)+"px");
+    document.getElementById("particles").appendChild(p);
+    setTimeout(()=>p.remove(),1400);
+  }
+}
+
+/* GIFT OPEN */
+let giftOpened=false;
+function openGift(){
+  if(giftOpened)return;
+  giftOpened=true;
+  const gift=document.getElementById("giftBox");
+  gift.classList.add("open");
+  document.getElementById("giftHint").textContent="A little magic, just for you…";
+  burst(35);
+  setTimeout(()=>{
+    gift.classList.add("hidden");
+    document.getElementById("giftMessage").classList.remove("hidden");
+    document.getElementById("giftHint").textContent="Your surprise is ready ♡";
+  },650);
+}
+
+/* ENVELOPE */
+let letterOpened=false;
+function openLetter(){
+  if(letterOpened)return;
+  letterOpened=true;
+  document.getElementById("envelope").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("letterPaper").style.display="block";
+    document.getElementById("letterNext").classList.remove("hidden");
+    burst(20);
+  },500);
+}
+
+/* MEMORY CARDS */
+function flipCard(card,message){
+  const opened=card.dataset.opened==="yes";
+  if(opened)return;
+  card.dataset.opened="yes";
+  card.innerHTML=`<span class="emoji">💗</span><span style="font-size:12px;line-height:1.7">${message}</span>`;
+  card.style.background="#ffffff20";
+}
+
+/* QUIZ */
+function quizAnswer(choice){
+  const result=document.getElementById("quizResult");
+  if(choice===1){
+    result.textContent="CORRECT! Obviously. You're my favorite notification. 💗";
+    burst(30);
+  }else{
+    result.textContent="Cute try… but you already know the answer. It's YOU. 🥹";
+  }
+  document.getElementById("quizNext").classList.remove("hidden");
+}
+
+/* PLAYFUL NO BUTTON */
+function moveNo(){
+  const btn=document.getElementById("noBtn");
+  const area=btn.parentElement.getBoundingClientRect();
+  const maxX=Math.max(0,area.width-btn.offsetWidth);
+  const maxY=35;
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*maxX+"px";
+  btn.style.top=Math.random()*maxY+"px";
+  document.getElementById("answer").textContent="Hehe, that button is a little shy 🙈";
+}
+
+/* YES CELEBRATION */
+function sayYes(){
+  document.getElementById("answer").innerHTML=
+    "YOU JUST MADE MY CHRISTMAS MAGICAL! ❤️<br>I CHOOSE YOU, ALWAYS.";
+  document.getElementById("noBtn").style.display="none";
+  burst(150);
+  setTimeout(()=>burst(100),800);
+}
+
+/* HEARTS & CONFETTI */
+function burst(amount){
+  const symbols=["❤️","💗","💕","♡","✨","❄","💜","🌸"];
+  for(let i=0;i<amount;i++){
+    const p=document.createElement("span");
+    p.className="particle";
+    p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    p.style.left=Math.random()*100+"vw";
+    p.style.top=(45+Math.random()*50)+"vh";
+    p.style.fontSize=(15+Math.random()*23)+"px";
+    p.style.setProperty("--x",(Math.random()*350-175)+"px");
+    p.style.setProperty("--y",(-100-Math.random()*350)+"px");
+    document.getElementById("particles").appendChild(p);
+    setTimeout(()=>p.remove(),1500+Math.random()*500);
+  }
+}
+
+/* OPTIONAL SOUND — only starts after user interaction */
+let audioContext=null;
+let soundOn=false;
+function toggleSound(){
+  soundOn=!soundOn;
+  document.getElementById("soundToggle").textContent=
+    soundOn?"♫ Sound ON":"♫ Sound OFF";
+  if(soundOn){
+    try{
+      audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+      audioContext.resume();
+      playChime();
+    }catch(e){
+      soundOn=false;
+      document.getElementById("soundToggle").textContent="♫ Sound OFF";
+    }
+  }
+}
+function playChime(){
+  if(!soundOn||!audioContext)return;
+  const now=audioContext.currentTime;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(660,now);
+  osc.frequency.exponentialRampToValueAtTime(880,now+.16);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.045,now+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.4);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start(now);osc.stop(now+.42);
+}
+</script>
+</body>
+</html>
